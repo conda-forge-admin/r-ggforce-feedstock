@@ -1,4 +1,4 @@
-{% set version = "0.5.0" %}
+{% set version = "0.6.0" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
@@ -9,10 +9,10 @@ source:
   url:
     - {{ cran_mirror }}/src/contrib/ggforce_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/ggforce/ggforce_{{ version }}.tar.gz
-  sha256: 41b3ea33dc4da774a0047a446676e7c4d6c41592ad9cdb21db8d4efebcfb5d53
+  sha256: cc4f61d0183c3cdb0a4c46bcdf46102d6eaf96f112a1b4c15e4ae1b2684e2fd8
 
 build:
-  number: 2
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
@@ -20,17 +20,19 @@ build:
 requirements:
   build:
     - cross-r-base {{ r_base }}    # [build_platform != target_platform]
+    - r-cli                        # [build_platform != target_platform]
+    - r-cpp11                      # [build_platform != target_platform]
     - r-ggplot2                    # [build_platform != target_platform]
     - r-gtable                     # [build_platform != target_platform]
+    - r-lifecycle                  # [build_platform != target_platform]
+    - r-marquee                    # [build_platform != target_platform]
     - r-mass                       # [build_platform != target_platform]
     - r-polyclip                   # [build_platform != target_platform]
-    - r-rcpp                       # [build_platform != target_platform]
-    - r-rcppeigen                  # [build_platform != target_platform]
     - r-rlang                      # [build_platform != target_platform]
     - r-scales                     # [build_platform != target_platform]
-    - r-systemfonts                # [build_platform != target_platform]
     - r-tidyselect                 # [build_platform != target_platform]
     - r-tweenr                     # [build_platform != target_platform]
+    - r-vctrs                      # [build_platform != target_platform]
     - r-withr                      # [build_platform != target_platform]
     - {{ compiler('c') }}          # [not win]
     - {{ stdlib("c") }}            # [not win]
@@ -45,31 +47,35 @@ requirements:
     - {{ posix }}zip               # [win]
   host:
     - r-base
-    - r-ggplot2 >=3.3.6
+    - r-cli
+    - r-cpp11
+    - r-ggplot2 >=3.5.0
     - r-gtable
+    - r-lifecycle
+    - r-marquee
     - r-mass
     - r-polyclip
-    - r-rcpp >=0.12.2
-    - r-rcppeigen
     - r-rlang
     - r-scales
-    - r-systemfonts
     - r-tidyselect
     - r-tweenr >=0.1.5
+    - r-vctrs
     - r-withr
   run:
     - r-base
-    - r-ggplot2 >=3.3.6
+    - r-cli
+    - r-cpp11
+    - r-ggplot2 >=3.5.0
     - r-gtable
+    - r-lifecycle
+    - r-marquee
     - r-mass
     - r-polyclip
-    - r-rcpp >=0.12.2
-    - r-rcppeigen
     - r-rlang
     - r-scales
-    - r-systemfonts
     - r-tidyselect
     - r-tweenr >=0.1.5
+    - r-vctrs
     - r-withr
 
 test:
@@ -80,8 +86,8 @@ test:
 about:
   home: https://ggforce.data-imaginist.com
   license: MIT
-  summary: The aim of 'ggplot2' is to aid in visual data investigations. This focus has led to a lack of facilities for composing specialised plots. 'ggforce' aims to be a collection of mainly new stats and geoms that fills this gap. All additional functionality is aimed to come through the official extension system so using
-    'ggforce' should be a stable experience.
+  summary: The aim of 'ggplot2' is to aid in visual data investigations. This focus has led to a lack of facilities for composing specialised plots. 'ggforce' aims to be a collection of mainly new stats and geoms that fills this gap. All additional functionality is aimed to come through the official extension system so
+    using 'ggforce' should be a stable experience.
   license_family: MIT
   license_file:
     - {{ environ["PREFIX"] }}/lib/R/share/licenses/MIT
